@@ -1,0 +1,129 @@
+<?php
+session_start();
+setcookie("bgcolor", "blue", time() + 3600);
+
+// -- Problem 1 --
+$price = 120;
+$delivery = 20;
+$discount = 0.10;
+$finalPrice = ($price + $delivery) * (1 - $discount);
+echo "Final Price: $finalPrice EGP" . PHP_EOL;
+
+
+// -- Problem 2 --
+$grade = 65;
+echo ($grade >= 50) ? "Pass" . PHP_EOL : "Fail" . PHP_EOL;
+
+
+// -- Problem 3 --
+$first = "Omar";
+$last = "Ali";
+echo "Welcome {$first} {$last} to PHP class." . PHP_EOL;
+
+
+// -- Problem 4 --
+$i = 5;
+while ($i > 0) {
+    echo $i-- . " ";
+}
+echo PHP_EOL;
+
+
+// -- Problem 5 --
+$number = 8;
+if (!($number % 2)) {
+    echo "$number is Even" . PHP_EOL;
+}
+
+
+// -- Problem 6 --
+$marks = 78;
+if ($marks >= 90) {
+    $result = "Excellent";
+} elseif ($marks >= 75) {
+    $result = "Very Good";
+} elseif ($marks >= 50) {
+    $result = "Pass";
+} else {
+    $result = "Fail";
+}
+echo "$result" . PHP_EOL;
+
+
+// -- Problem 7 --
+$days = [
+    1 => "Sunday", 2 => "Monday", 3 => "Tuesday",
+    4 => "Wednesday", 5 => "Thursday", 6 => "Friday", 7 => "Saturday"
+];
+echo $days[3] ?? "Invalid day number" . PHP_EOL;
+
+
+// -- Problem 8 --
+$i = 2;
+do {
+    echo $i . " ";
+    $i += 2;
+} while ($i <= 20);
+echo PHP_EOL;
+
+
+// -- Problem 9 --
+$guess = 1;
+$secret = 3;
+while ($guess != $secret) {
+    $guess++;
+}
+echo "Correct guess: $guess" . PHP_EOL;
+
+
+// -- Problem 10 --
+$i = 1;
+while ($i <= 10) {
+    echo "5 x $i = " . (5 * $i) . PHP_EOL;
+    $i++;
+}
+
+
+// -- Problem 11 --
+$students = ["Omar", "Ali", "Sara", "Nada", "Hassan"];
+for ($i = 0; $i < count($students); $i++) {
+    echo "Student: {$students[$i]}" . PHP_EOL;
+}
+
+
+// -- Problem 12 --
+if (!empty($_GET['name'])) {
+    echo "Welcome {$_GET['name']}" . PHP_EOL;
+}
+
+$_POST['username'] = "admin";
+$_POST['password'] = "1234";
+echo ($_POST['username'] === "admin" && $_POST['password'] === "1234")
+    ? "Login successful" . PHP_EOL : "Login failed" . PHP_EOL;
+
+echo "Script name: {$_SERVER['PHP_SELF']}" . PHP_EOL;
+
+if (!isset($_SESSION['username'])) {
+    $_SESSION['username'] = "Omar";
+}
+echo "Session Username: {$_SESSION['username']}" . PHP_EOL;
+
+echo isset($_COOKIE['bgcolor']) 
+    ? "Preferred background color: {$_COOKIE['bgcolor']}" . PHP_EOL 
+    : "";
+
+
+// -- Problem 13 --
+function calculateArea($r) {
+    return pi() * pow($r, 2);
+}
+echo "Area of circle: " . calculateArea(5) . PHP_EOL;
+
+
+// -- Problem 14 --
+$text = "hello world";
+echo "String length: " . strlen($text) . PHP_EOL;
+echo "Uppercase: " . strtoupper($text) . PHP_EOL;
+$floatNum = 3.678;
+echo "Rounded: " . number_format($floatNum, 2) . PHP_EOL;
+?>

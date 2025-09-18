@@ -1,0 +1,119 @@
+<?php
+session_start();
+setcookie("bgcolor", "blue", time() + 3600);
+
+// -- Problem 1 --
+$price = 120;
+$delivery = 20;
+$discount = 0.10;
+$finalPrice = ($price + $delivery) * (1 - $discount);
+echo "Final Price: $finalPrice EGP\n\n";
+
+// -- Problem 2 --
+$grade = 65;
+echo ($grade >= 50) ? "Pass\n\n" : "Fail\n\n";
+
+// -- Problem 3 --
+$first = "Omar";
+$last = "Ali";
+echo "Welcome {$first} {$last} to PHP class.\n\n";
+
+// -- Problem 4 --
+$i = 5;
+while ($i > 0) {
+    echo $i-- . "\n";
+}
+echo "\n";
+
+// -- Problem 5 --
+$number = 8;
+if (!($number % 2)) {
+    echo "$number is Even\n\n";
+}
+
+// -- Problem 6 --
+$marks = 78;
+if ($marks >= 90) {
+    $result = "Excellent";
+} elseif ($marks >= 75) {
+    $result = "Very Good";
+} elseif ($marks >= 50) {
+    $result = "Pass";
+} else {
+    $result = "Fail";
+}
+echo "$result\n\n";
+
+// -- Problem 7 --
+$days = [
+    1 => "Sunday", 2 => "Monday", 3 => "Tuesday",
+    4 => "Wednesday", 5 => "Thursday", 6 => "Friday", 7 => "Saturday"
+];
+echo $days[3] ?? "Invalid day number\n";
+echo "\n\n";
+
+// -- Problem 8 --
+$i = 2;
+do {
+    echo $i . "\n";
+    $i += 2;
+} while ($i <= 20);
+echo "\n";
+
+// -- Problem 9 --
+$guess = 1;
+$secret = 3;
+while ($guess != $secret) {
+    $guess++;
+}
+echo "Correct guess: $guess\n\n";
+
+// -- Problem 10 --
+$i = 1;
+while ($i <= 10) {
+    echo "5 x $i = " . (5 * $i) . "\n";
+    $i++;
+}
+echo "\n";
+
+// -- Problem 11 --
+$students = ["Omar", "Ali", "Sara", "Nada", "Hassan"];
+for ($i = 0; $i < count($students); $i++) {
+    echo "Student: {$students[$i]}\n";
+}
+echo "\n";
+
+// -- Problem 12 --
+if (!empty($_GET['name'])) {
+    echo "Welcome {$_GET['name']}\n\n";
+}
+
+$_POST['username'] = "admin";
+$_POST['password'] = "1234";
+echo ($_POST['username'] === "admin" && $_POST['password'] === "1234")
+    ? "Login successful\n\n" : "Login failed\n\n";
+
+echo "Script name: {$_SERVER['PHP_SELF']}\n\n";
+
+if (!isset($_SESSION['username'])) {
+    $_SESSION['username'] = "Omar";
+}
+echo "Session Username: {$_SESSION['username']}\n\n";
+
+echo isset($_COOKIE['bgcolor']) 
+    ? "Preferred background color: {$_COOKIE['bgcolor']}\n\n" 
+    : "";
+
+// -- Problem 13 --
+function calculateArea($r) {
+    return pi() * pow($r, 2);
+}
+echo "Area of circle: " . calculateArea(5) . "\n\n";
+
+// -- Problem 14 --
+$text = "hello world";
+echo "String length: " . strlen($text) . "\n";
+echo "Uppercase: " . strtoupper($text) . "\n";
+$floatNum = 3.678;
+echo "Rounded: " . number_format($floatNum, 2) . "\n\n";
+?>

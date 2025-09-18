@@ -1,0 +1,86 @@
+<?php
+// --- Question 1 ---
+// Declare variables for student name and grade
+$name = "Omar";
+$grade = 85;
+echo "Student: $name, Grade: $grade<br>";
+// --- Question 2 ---
+// Define a constant for VAT and calculate final price
+define("VAT", 0.14);
+$price = 1000;
+$finalPrice = $price + ($price * VAT);
+echo "Final Price with VAT: $finalPrice<br>";
+// --- Question 3 ---
+// Difference between echo and print
+echo "This is displayed using echo<br>";
+print "This is displayed using print<br>";
+// --- Question 4 ---
+// Convert string number into integer and calculate dozens
+$items = "36";
+$items = (int)$items; // type casting to integer
+$dozens = $items / 12;
+echo "Dozens: $dozens<br>";
+// --- Question 5 ---
+// Arithmetic operators: increase price by 20%, then subtract 10
+$price = 200;
+$price += $price * 0.20;
+$price -= 10;
+echo "Final Price: $price<br>";
+// ---- Question 6 ----
+// Check age eligibility for voting
+$age = 19;
+if ($age >= 18) {
+echo "Eligible to vote<br>";
+} else {
+echo "Not eligible to vote<br>";
+}
+// -- Question 7 --
+// Check if number divisible by 5
+$number = 25;
+if ($number % 5 == 0) {
+echo "$number is divisible by 5<br>";
+} else {
+echo "$number is not divisible by 5<br>";
+}
+// -- Question 8 --
+// Marks evaluation
+$marks = 72;
+if ($marks >= 90) {
+echo "Excellent<br>";
+} elseif ($marks >= 75) {
+echo "Very Good<br>";
+} elseif ($marks >= 50) {
+echo "Pass<br>";
+} else {
+echo "Fail<br>";
+}
+// -- Question 9 --
+// Switch: days in a month
+$month = "February";
+switch ($month) {
+case "January": case "March": case "May": case "July":
+case "August": case "October": case "December":
+echo "$month has 31 days<br>";
+break;
+case "April": case "June": case "September": case "November":
+echo "$month has 30 days<br>";
+break;
+case "February":
+echo "$month has 28 or 29 days<br>";
+break;
+default:
+echo "Invalid month name<br>";
+}
+// -- Question 10 --
+// Calculate bill with service charge and check expensive/normal
+$item1 = 100; $item2 = 200; $item3 = 300;
+$bill = $item1 + $item2 + $item3;
+$serviceCharge = $bill * 0.10;
+$total = $bill + $serviceCharge;
+echo "Total Bill: $total<br>";
+if ($total > 500) {
+echo "Expensive<br>";
+} else {
+echo "Normal<br>";
+}
+?>

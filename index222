@@ -1,0 +1,32 @@
+<?php
+// Task 1: Indexed array of numbers and sum
+$numbers = [10, 20, 30, 40, 50];
+$sum = 0;
+foreach ($numbers as $num) {
+$sum += $num;
+}
+echo "Sum of numbers: $sum<br>";
+// Task 4: Associative array of students and grades
+$grades = [
+"Omar" => 85,
+"Sara" => 92,
+"Ali" => 70,
+"Mona" => 60
+];
+foreach ($grades as $student => $mark) {
+echo "$student : $mark<br>";
+}
+// Task 9: Find product with highest price
+$products = [
+["id" => 1, "name" => "Laptop", "price" => 15000],
+["id" => 2, "name" => "Phone", "price" => 8000],
+["id" => 3, "name" => "Tablet", "price" => 12000]
+];
+$highest = $products[0];
+foreach ($products as $p) {
+if ($p["price"] > $highest["price"]) {
+$highest = $p;
+}
+}
+echo "Most Expensive Product: " . $highest["name"] . " - " . $highest["price"] . " EGP<br>";
+?>
